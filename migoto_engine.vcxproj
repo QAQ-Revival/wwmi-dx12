@@ -54,7 +54,7 @@
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <ForcedIncludeFiles>$(WwmiRoot)reshade_addon\migoto\port_compat.h</ForcedIncludeFiles>
       <PreprocessorDefinitions>UNICODE;_UNICODE;_HAS_STD_BYTE=0;MIGOTO_DX=11;PCRE2_CODE_UNIT_WIDTH=8;PCRE2_STATIC;CRC32C_STATIC;_CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES=1;_CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES_COUNT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(WwmiRoot)reshade_addon\migoto;$(WwmiPristineDir);$(WwmiRefDir);$(WwmiRefDir)\HLSLDecompiler;$(WwmiRefDir)\D3D_Shaders;$(WwmiEngineLibs)\DirectXTK-lib\x64-windows-static\include\directxtk;$(WwmiEngineLibs)\CRC32C;$(WwmiEngineLibs)\pcre2-lib\x64-windows-static\include;$(WwmiEngineLibs)\DirectXTex-lib\x64-windows-static\include;$(WwmiEngineLibs)\WindowsSDK\um;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(WwmiRoot)reshade_addon\migoto;$(WwmiPristineDir);$(WwmiRefDir);$(WwmiRefDir)\HLSLDecompiler;$(WwmiRefDir)\D3D_Shaders;$(WwmiEngineDeps)\include\directxtk;$(WwmiEngineLibs)\CRC32C;$(WwmiEngineDeps)\include;$(WwmiEngineLibs)\WindowsSDK\um;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Lib>
       <OutputFile>$(OutDir)migoto_engine.lib</OutputFile>
@@ -67,6 +67,12 @@
       <PreprocessorDefinitions>WWMI_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
+
+  <!-- Their engine restores its pinned vcpkg libraries (DirectXTK, DirectXTex, PCRE2) into its own checkout,
+       as their DirectX11.vcxproj does. Design-time builds stay offline. -->
+  <Target Name="WwmiEngineDependencies" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipVcpkgRestore)' != 'true'">
+    <Exec Command="powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File &quot;$(WwmiRefDir)\tools\restore-deps.ps1&quot;" WorkingDirectory="$(WwmiRefDir)" />
+  </Target>
 
   <Target Name="WwmiPristineSources" BeforeTargets="ClCompile">
     <ReadLinesFromFile File="$(WwmiRoot)reshade_addon\migoto\PRISTINE.txt">
@@ -183,7 +189,7 @@
     <ClCompile Include="$(WwmiEngineLibs)\CRC32C\crc32c.cpp">
       <ForcedIncludeFiles />
       <PreprocessorDefinitions>UNICODE;_UNICODE;_HAS_STD_BYTE=0;CRC32C_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(WwmiEngineLibs)\DirectXTK-lib\x64-windows-static\include\directxtk;$(WwmiEngineLibs)\CRC32C;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(WwmiEngineLibs)\CRC32C;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <ObjectFileName>$(IntDir)tp_crc32c.obj</ObjectFileName>
     </ClCompile>

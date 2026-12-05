@@ -5,6 +5,10 @@
 //  file we do NOT take. Below is a line-by-line accounting of all 1,207 lines of that file, because
 //  "we omitted it" is not a reason -- every omission needs one.
 //
+//  XXMI 1.4 split that file: these definitions now sit in DllMain.cpp beside the loader-target check
+//  and its gConfig, and the forwarders and device wrapping moved to d3d11.cpp, dxgi.cpp, d3d12.cpp and
+//  d3d11on12.cpp. We take none of them, for the reasons below.
+//
 //  ---------------------------------------------------------------------------------------------
 //  D3D11Wrapper.cpp, 1207 lines: what we take and what we do not
 //  ---------------------------------------------------------------------------------------------
@@ -68,7 +72,6 @@
 #include "IniHandler.h"    // GetIniStringAndLog -- their own ini reader, for analyse_options
 #include "input.h"
 #include "util.h"          // parse_enum_option_string
-#include "DLLMainHook.h"   // cHookMgr
 #include "../core/log.h" // our logger, which LogOverlay is routed to
 #include <cstdarg>
 #include <cstdio>
@@ -196,10 +199,6 @@ HRESULT MigotoIncludeHandler::Close(LPCVOID pData)
 
 void Overlay::DrawOverlay(void) {}
 void ClearNotices() {}
-
-CNktHookLib cHookMgr;
-
-DWORD tls_idx = TLS_OUT_OF_INDEXES;
 
 // NvAPIOverride re-arms NVAPI's stereo state before a driver call. No NVAPI here.
 void NvAPIOverride() {}

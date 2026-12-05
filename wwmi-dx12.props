@@ -5,6 +5,7 @@
 
     <WwmiRefDir Condition="'$(WwmiRefDir)' == ''">$(WwmiRoot)third_party\3Dmigoto</WwmiRefDir>
     <WwmiEngineLibs>$(WwmiRefDir)\ThirdPartyLibs</WwmiEngineLibs>
+    <WwmiEngineDeps>$(WwmiRefDir)\vcpkg-installed\x64-windows-static</WwmiEngineDeps>
     <WwmiPristineDir Condition="'$(WwmiPristineDir)' == ''">$(WwmiRoot)build_addon\3dm_src</WwmiPristineDir>
 
     <WwmiDeploy Condition="'$(WwmiDeploy)' == '' and !Exists('$(WwmiRoot)deploy.ps1')">false</WwmiDeploy>
@@ -23,6 +24,7 @@
       <WarningLevel>Level4</WarningLevel>
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <DisableSpecificWarnings>4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
 

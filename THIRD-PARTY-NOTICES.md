@@ -5,7 +5,6 @@ wwmi-dx12 is licensed under GPL-3.0 (`LICENSE`). It contains or links the follow
 | Component | License | Notice / text |
 |---|---|---|
 | 3Dmigoto, XXMI fork (github.com/SpectrumQT/3Dmigoto), compiled into the add-on | GPL-3.0 | `third_party/3Dmigoto/COPYING.txt`, `AUTHORS.txt`, `LICENSE.GPL.txt` |
-| Nektra Deviare-InProcess (via 3Dmigoto) | GPL-3.0 | `third_party/3Dmigoto/COPYING.txt` |
 | PCRE2 (via 3Dmigoto) | BSD (PCRE2 licence) | `wwmi_dx12/licenses/PCRE2-LICENCE.txt` |
 | DirectXTK, DirectXTex and DirectXMath (via 3Dmigoto) | MIT, (c) Microsoft Corporation | `wwmi_dx12/licenses/DirectXTK-LICENSE.txt`, `DirectXTex-LICENSE.txt`, `DirectXMath-LICENSE.txt` |
 | crc32c-hw (via 3Dmigoto) | zlib | header of `third_party/3Dmigoto/ThirdPartyLibs/CRC32C/crc32c.cpp` |
@@ -35,5 +34,5 @@ The following files are derived from 3Dmigoto (XXMI fork) and were modified by l
 | `reshade_addon/migoto/port_ini.cpp`, `port_override.cpp` | `DirectX11/IniHandler.cpp`, `Override.cpp` | 2026-10-10 | theirs compiled unmodified, included with macros that route `optimise_command_lists`, `RegisterKeyBinding` and `ParseRunExplicitCommandList` through wrappers |
 
 All other 3Dmigoto sources are compiled unmodified from the submodule, commit a7847eae
-(`reshade_addon/migoto/PRISTINE.txt`). `reshade_addon/migoto/nvapi.h` and `NktHookLib.h` are minimal stand-ins
-that declare only the names those sources use, not the libraries' code.
+(`reshade_addon/migoto/PRISTINE.txt`). `reshade_addon/migoto/nvapi.h` and `ReShadeRuntime.hpp` are minimal
+stand-ins that declare only the names those sources use, not the libraries' code.

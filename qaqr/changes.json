@@ -2,7 +2,8 @@
   "upstream": "lekarsenten/wwmi-dx12",
   "changes": [
     "Build the engine from QAQ-Revival/XXMI-Libs-Package master, so its fixes and the mainline ones arrive here first",
-    "Save through the engine's persistence journal and publish its activity channel from the add-on's frame driver"
+    "Save through the engine's persistence journal and publish its activity channel from the add-on's frame driver",
+    "Build on the XXMI 1.4 engine before upstream does: its libraries come from the engine's own vcpkg restore, and the injection and hooking files it dropped are no longer stood in for"
   ],
   "validation": "Compiled from source; loading in the game is not checked"
 }

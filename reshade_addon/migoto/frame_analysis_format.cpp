@@ -224,7 +224,7 @@ static void dump_vb_unknown_layout(FILE *fd, D3D11_MAPPED_SUBRESOURCE *map,
 	start = offset / stride + first;
 	end = size / stride;
 	if (count)
-		end = min(end, start + count);
+		end = std::min(end, start + count);
 
 	for (vertex = start; vertex < end; vertex++) {
 		fprintf(fd, "\n");
@@ -568,7 +568,7 @@ static void dump_vb_known_layout(FILE *fd, D3D11_MAPPED_SUBRESOURCE *map,
 	start = offset / stride + first;
 	end = size / stride;
 	if (count)
-		end = min(end, start + count);
+		end = std::min(end, start + count);
 
 	for (vertex = start; vertex < end; vertex++) {
 		fprintf(fd, "\n");
@@ -592,7 +592,7 @@ static void dump_vb_instance_data(FILE *fd, D3D11_MAPPED_SUBRESOURCE *map,
 	start = offset / stride + first;
 	end = size / stride;
 	if (count)
-		end = min(end, start + count);
+		end = std::min(end, start + count);
 
 	for (instance = start; instance < end; instance++) {
 		fprintf(fd, "\n");
@@ -745,7 +745,7 @@ void DumpIBTxt(wchar_t *filename, D3D11_MAPPED_SUBRESOURCE *map,
 		start = offset / 2 + first;
 		end = size / 2;
 		if (count)
-			end = min(end, start + count);
+			end = std::min(end, start + count);
 
 		for (i = start; i < end; i++) {
 			if ((i-start) % grouping == 0)
@@ -762,7 +762,7 @@ void DumpIBTxt(wchar_t *filename, D3D11_MAPPED_SUBRESOURCE *map,
 		start = offset / 4 + first;
 		end = size / 4;
 		if (count)
-			end = min(end, start + count);
+			end = std::min(end, start + count);
 
 		for (i = start; i < end; i++) {
 			if ((i-start) % grouping == 0)
