@@ -46,7 +46,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <DebugInformationFormat>None</DebugInformationFormat>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <ConformanceMode>false</ConformanceMode>
       <AdditionalOptions>/permissive %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -95,6 +95,8 @@
   </Target>
 
   <ItemGroup Label="Their engine, UNMODIFIED from the submodule, plus port_globals.cpp (ours) -- NEVER edit theirs to fix our bugs">
+    <ClCompile Include="$(WwmiPristineDir)\BindHazards.cpp" />
+    <ClCompile Include="$(WwmiPristineDir)\SlotCache.cpp" />
     <ClCompile Include="$(WwmiPristineDir)\CommandList.cpp">
       <DisableSpecificWarnings>4244;4715;4477;4002;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <PreprocessorDefinitions>_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;%(PreprocessorDefinitions)</PreprocessorDefinitions>

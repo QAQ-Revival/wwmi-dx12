@@ -6,6 +6,7 @@ DEFINE_GUID(IID_HackerContext,
     0xa3046b1e, 0x336b, 0x4d90, 0x9f, 0xd6, 0x23, 0x4b, 0xc0, 0x9b, 0x86, 0x87);
 #include <cstdint>
 #include "CommandList.h"
+#include "SlotCache.h"
 #include "dx12_context.h" // MigotoPort::Context(): the DX11->DX12 transition layer
 
 class HackerDevice;
@@ -14,6 +15,7 @@ struct InitialTexturesSnapshot;
 
 class HackerContext {
 public:
+    SlotCache mSlotCache;
     HackerContext() = default;
     HackerContext(ID3D11Device1*, ID3D11DeviceContext1*) {}
     ID3D11VertexShader*   mCurrentVertexShaderHandle = nullptr;

@@ -149,7 +149,9 @@ bool SetViaTarget(ResourceCopyTarget& tgt, ID3D11Resource* res, ID3D11View* view
     cls.mOrigDevice1 = g_dev.GetPassThroughOrigDevice1();
     cls.mOrigContext1 = g_ctx.GetPassThroughOrigContext1();
     if (!cls.mOrigContext1) return false;
-    tgt.SetResource(&cls, res, view, 0, 0, DXGI_FORMAT_UNKNOWN, 0);
+    cls.slot_cache = &g_ctx.mSlotCache;
+    tgt.SetResource(&cls, ResourceCopyInfo(res, view));
+    EndSlotCacheScope(&g_ctx);
     return true;
 }
 } // namespace

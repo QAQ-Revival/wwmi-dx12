@@ -1,3 +1,7 @@
+DirectX11\BindHazards.cpp
+DirectX11\BindHazards.h
+DirectX11\SlotCache.cpp
+DirectX11\SlotCache.h
 DirectX11\CommandList.cpp
 DirectX11\CommandList.h
 DirectX11\cursor.cpp
@@ -20,7 +24,6 @@ DirectX11\input.h
 DirectX11\lock.cpp
 DirectX11\lock.h
 log.h
-DirectX11\nvprofile.h
 DirectX11\Overlay.h
 DirectX11\Override.cpp
 DirectX11\Override.h

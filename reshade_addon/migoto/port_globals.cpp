@@ -67,7 +67,6 @@
 #include "globals.h"
 #include "Overlay.h"       // LogLevel, Overlay
 #include "ShaderRegex.h"   // ShaderRegexGroup, ShaderRegexPattern
-#include "nvprofile.h"     // ProfileSettings
 #include "Hunting.h"       // MigotoIncludeHandler, ParseHuntingSection
 #include "IniHandler.h"    // GetIniStringAndLog -- their own ini reader, for analyse_options
 #include "input.h"
@@ -90,7 +89,7 @@ CRITICAL_SECTION resource_creation_mode_lock;
 
 HINSTANCE migoto_handle = nullptr;
 
-void LogOverlay(LogLevel level, char* fmt, ...)
+void LogOverlay(LogLevel level, const char* fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
@@ -106,7 +105,7 @@ void LogOverlay(LogLevel level, char* fmt, ...)
         logger::info("migoto: %s", buf);
 }
 
-void LogOverlayW(LogLevel level, wchar_t* fmt, ...)
+void LogOverlayW(LogLevel level, const wchar_t* fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
@@ -125,15 +124,13 @@ std::map<std::wstring, ShaderRegexGroup> shader_regex_groups;
 std::vector<ShaderRegexGroup*>           shader_regex_group_index;
 unsigned int                             shader_regex_hash = 0;
 
-ProfileSettings profile_settings;
-
 void ParseHuntingSection()
 {
     wchar_t buf[MAX_PATH];
 
     // theirs: Hunting.cpp ParseHuntingSection, verbatim apart from the log line.
     if (GetIniStringAndLog(L"Hunting", L"analyse_options", 0, buf, MAX_PATH)) {
-        G->def_analyse_options = parse_enum_option_string<wchar_t*, FrameAnalysisOptions>(FrameAnalysisOptionNames, buf, NULL);
+        G->def_analyse_options = parse_enum_option_string<const wchar_t*, FrameAnalysisOptions>(FrameAnalysisOptionNames, buf, NULL);
     } else {
         G->def_analyse_options = FrameAnalysisOptions::INVALID;
     }
